@@ -763,3 +763,20 @@ body.sb-on{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .feats .feat h3{margin-bottom:.3em}.feats .feat p{margin:0}
 .plain-list{padding-left:1.2em;margin:0}.plain-list li{margin:8px 0}
 @media print{.sb,.apromo,.showcase,.hero-app,.sheet-app{display:none!important}}
+/* ---------- ads (ADS_SETUP.md). display:none until site.js switches a slot on (only while that spot is below the
+   screen). One unit size per column width: 300x250 under 744 px, 728x90 from 744 px; nothing under 300 px. ---------- */
+.ad{display:none;container-type:inline-size}
+.ad.on{display:block;margin:48px 0;padding:10px 0 14px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:center}
+.stack>.ad.on{margin:8px 0}
+.grid2>.ad{grid-column:1/-1}
+.grid2>.ad.on{margin:24px 0}
+.ad-l{margin:0 0 6px;font:600 11px/1.6 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+html[lang^=mr] .ad-l{letter-spacing:0;text-transform:none;font-size:12px}
+.ad-box{width:300px;height:250px;margin:0 auto;background:var(--surface2);border-radius:4px;display:grid;place-items:center;overflow:hidden}
+.ad-box span{font:500 13px/1.4 var(--f-body);color:var(--ink3)}
+@container (min-width:744px){.ad-box{width:728px;height:90px}}
+@container (max-width:299px){.ad-box{display:none}}
+/* Phones: more room under the slot before the next block of links (accidental taps). */
+@media (max-width:760px){.ad.on{margin-bottom:64px}.stack>.ad.on{margin-bottom:36px}}
+.ad-view .sb.in{transform:translateY(calc(100% + 30px))}
+@media print{.ad{display:none!important}}

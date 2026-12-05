@@ -2,7 +2,9 @@
    Every page works without this file; it adds the journey planner, the
    interactive map, search and filters, and motion (off under reduced-motion).
    Third parties (Google Tag Manager → GA4, Microsoft Clarity) load only after the
-   visitor opts in; see the analytics section and ANALYTICS_SETUP.md. */
+   visitor opts in; see the analytics section and ANALYTICS_SETUP.md. Ads (Google
+   AdSense) load only after the consent banner has been answered; see the ads section
+   and ADS_SETUP.md. */
 (function () {
   "use strict";
   window.PMG = 1;
@@ -62,8 +64,11 @@
      only names and parameters in analytics/taxonomy.json (check_site.py enforces it).
      ?pmg_debug=1 logs every event to the console (and keeps logging; ?pmg_debug=0 stops). */
   var A = (function () {
-    var GTM = meta("pmg-gtm"), CLR = meta("pmg-clarity"), CTX = {};
+    var GTM = meta("pmg-gtm"), CLR = meta("pmg-clarity"), CTX = {}, ADS = {};
     try { CTX = JSON.parse(meta("pmg-ctx") || "{}"); } catch (e) { /* bad meta */ }
+    try { ADS = JSON.parse(meta("pmg-ads") || "{}"); } catch (e) { /* bad meta */ }
+    // Live ads, on the production host only (a live build previewed elsewhere shows placeholders instead).
+    var ADL = ADS.m === "live" && !!ADS.c && location.hostname === ADS.h;
     var store = function (s, k, v) {
       try { var st = window[s]; if (v === undefined) return st.getItem(k); if (v === null) st.removeItem(k); else st.setItem(k, v); } catch (e) { /* storage blocked */ }
       return null;
@@ -72,7 +77,7 @@
     if (qd) store("localStorage", "pmg-debug", qd[1] === "1" ? "1" : null);
     var DEBUG = store("localStorage", "pmg-debug") === "1";
     var LOG = window.__pmgLog = [];
-    var OFFER = (GTM ? "a" : "") + (CLR ? "r" : "");
+    var OFFER = (GTM ? "a" : "") + (CLR ? "r" : "") + (ADL ? "p" : "");
     var KEY = "pmg-consent", YEAR = 365 * 864e5;
     var C = null;
     try {
@@ -81,6 +86,8 @@
       if (c0 && c0.v === 1 && Date.now() - c0.t < YEAR && OFFER.split("").every(function (k) { return (c0.o || "").indexOf(k) > -1; })) C = c0;
     } catch (e) { /* */ }
     var dl = function () { return (window.dataLayer = window.dataLayer || []); };
+    // Google's ad storage stays denied unless the visitor allowed personalised ads (live ads only).
+    var ADGRANT = { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" };
     var gtag = function () { dl().push(arguments); };
 
     /* Campaign and referrer of the tab's first page, kept on the device so they still count if
@@ -113,6 +120,7 @@
         functionality_storage: "denied", personalization_storage: "denied", security_storage: "granted" });
       gtag("set", "ads_data_redaction", true);
       gtag("consent", "update", { analytics_storage: "granted" });
+      if (C && C.p) gtag("consent", "update", ADGRANT);
       /* The Google tag ignores settings passed to it from Tag Manager (seen Nov 2026), but it honours
          gtag("set"). So the page sets page_location / page_referrer here (campaign carry-over), turns
          off the automatic page_view, and sends its own page_view through the GTM event tag, which
@@ -150,17 +158,25 @@
         d.cookie = n + "=;Max-Age=0;path=/";
       });
     }
+    var subs = [];
     function apply(next) {
       var prev = C || {};
-      C = { v: 1, a: !!next.a && !!GTM, r: !!next.r && !!CLR, o: OFFER, t: Date.now() };
+      C = { v: 1, a: !!next.a && !!GTM, r: !!next.r && !!CLR, p: !!next.p && ADL, o: OFFER, t: Date.now() };
       store("localStorage", KEY, JSON.stringify(C));
       var reload = false;
       if (prev.a && !C.a) { wipe(/^_ga|^_gid$|^_gat/); if (window.__pmgGtm) { gtag("consent", "update", { analytics_storage: "denied" }); reload = true; } }
       if (prev.r && !C.r) { wipe(/^_clck$|^_clsk$/); if (window.__pmgClr) { window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" }); window.clarity("consent", false); reload = true; } }
+      if (C.p && !prev.p && window.__pmgGtm) gtag("consent", "update", ADGRANT);
+      if (prev.p && !C.p) {
+        if (window.__pmgGtm) gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+        // Ads already requested as personalised: reload so the next requests are non-personalised.
+        if (window.__pmgAds) reload = true;
+      }
       // A tag that's already running can't be unloaded, so a withdrawal reloads the page without it.
       if (reload) { location.reload(); return; }
       if (C.a) loadGTM();
       if (C.r) loadClarity();
+      subs.splice(0).forEach(function (fn) { fn(C); });
     }
 
     /* ---- the banner and the settings panel (non-modal; equal weight for yes and no) ---- */
@@ -168,26 +184,30 @@
       title: "पुणे मेट्रो मार्गदर्शक अधिक चांगले करण्यास मदत करा",
       a_intro: "तुमची परवानगी असल्यास आम्ही Google Analytics ने भेटी मोजतो आणि कोणती पाने आणि सुविधा वापरल्या जातात ते पाहतो.",
       r_intro: "Microsoft Clarity ने पाने कशी वापरली जातात (क्लिक आणि स्क्रोल) ते पाहतो; तुम्ही टाइप केलेले लपवले जाते.",
-      tail: "जाहिराती नाहीत, खाते नाही. हा निर्णय पानाच्या तळाशी 'गोपनीयता सेटिंग्ज' मधून कधीही बदला.",
+      tail: ADL ? "या साइटवरील जाहिराती Google कडून येतात आणि तुम्ही परवानगी दिल्याशिवाय वैयक्तिकृत नसतात. खाते लागत नाही. हा निर्णय पानाच्या तळाशी 'गोपनीयता सेटिंग्ज' मधून कधीही बदला."
+        : "जाहिराती नाहीत, खाते नाही. हा निर्णय पानाच्या तळाशी 'गोपनीयता सेटिंग्ज' मधून कधीही बदला.",
       more: "गोपनीयता धोरण", all: "सर्व स्वीकारा", none: "नाकारा", choose: "निवडा", save: "निवड जतन करा",
       a_name: "आकडेवारी (Google Analytics)", a_desc: "भेटी आणि वापरलेली पाने व सुविधा मोजते. _ga कुकीज, 13 महिन्यांपर्यंत.",
       r_name: "सत्र रेकॉर्डिंग आणि हीटमॅप (Microsoft Clarity)", r_desc: "क्लिक, स्क्रोल आणि पानाची मांडणी नोंदवते. टाइप केलेला मजकूर लपवला जातो. _clck/_clsk कुकीज, 1 वर्षापर्यंत.",
+      p_name: "वैयक्तिकृत जाहिराती (Google AdSense)", p_desc: "इतर साइटवरील तुमच्या आधीच्या वापरावरून Google ला जाहिराती निवडू देते. याशिवाय जाहिराती या पानाच्या विषयानुसार असतात; पुनरावृत्ती मर्यादित करण्यासाठी आणि फसवणूक रोखण्यासाठी Google तरीही कुकीज वापरते.",
       saved: "तुमची निवड जतन झाली."
     } : {
       title: "Help improve Pune Metro Guide",
       a_intro: "With your OK, we use Google Analytics to count visits and see which pages and features people use.",
       r_intro: "Microsoft Clarity shows us how pages are used (clicks and scrolling), with anything you type hidden.",
-      tail: "No ads, no account. Change your mind any time under Privacy settings at the bottom of every page.",
+      tail: ADL ? "Ads on this site come from Google and aren't personalised unless you allow it. No account needed. Change your mind any time under Privacy settings at the bottom of every page."
+        : "No ads, no account. Change your mind any time under Privacy settings at the bottom of every page.",
       more: "Privacy policy", all: "Allow all", none: "Reject all", choose: "Choose", save: "Save choices",
       a_name: "Analytics (Google Analytics)", a_desc: "Counts visits and which pages and features are used. _ga cookies, up to 13 months.",
       r_name: "Session replay and heatmaps (Microsoft Clarity)", r_desc: "Records clicks, scrolling and page layout so we can fix what's confusing. Typed text is hidden. _clck/_clsk cookies, up to a year.",
+      p_name: "Personalised ads (Google AdSense)", p_desc: "Lets Google choose ads using your past activity on other sites. Without it, ads follow this page's topic; Google still uses cookies to limit repeats and stop fraud.",
       saved: "Your choice is saved."
     };
     var box = null;
     function panel(focus) {
       if (!OFFER) return;
       if (box) box.remove();
-      var cur = C || { a: false, r: false };
+      var cur = C || { a: false, r: false, p: false };
       var opt = function (k, name, desc) {
         return '<label class="cc-opt"><input type="checkbox" data-cc-k="' + k + '"' + (cur[k] ? " checked" : "") + '><span><b>' + esc(name) + "</b><small>" + esc(desc) + "</small></span></label>";
       };
@@ -195,7 +215,7 @@
       box.className = "cc"; box.setAttribute("aria-label", T.title); box.setAttribute("data-nosnippet", "");
       box.innerHTML = '<div class="cc-in"><p class="cc-t">' + esc(T.title) + "</p><p>" + esc((GTM ? T.a_intro + " " : "") + (CLR ? T.r_intro + " " : "") + T.tail) +
         ' <a href="' + ROOT + 'privacy.html#website">' + esc(T.more) + "</a></p>" +
-        '<div class="cc-opts"' + (focus ? "" : " hidden") + ">" + (GTM ? opt("a", T.a_name, T.a_desc) : "") + (CLR ? opt("r", T.r_name, T.r_desc) : "") + "</div>" +
+        '<div class="cc-opts"' + (focus ? "" : " hidden") + ">" + (GTM ? opt("a", T.a_name, T.a_desc) : "") + (CLR ? opt("r", T.r_name, T.r_desc) : "") + (ADL ? opt("p", T.p_name, T.p_desc) : "") + "</div>" +
         '<div class="cc-act"><button type="button" class="btn btn-sm" data-cc="all">' + esc(T.all) + '</button><button type="button" class="btn btn-sm" data-cc="none">' + esc(T.none) +
         '</button><button type="button" class="btn btn-sm btn-ghost" data-cc="' + (focus ? "save" : "choose") + '">' + esc(focus ? T.save : T.choose) + "</button></div></div>";
       d.body.appendChild(box);
@@ -203,7 +223,7 @@
         var b = e.target.closest("[data-cc]"); if (!b) return;
         var k = b.getAttribute("data-cc");
         if (k === "choose") { $(".cc-opts", box).hidden = false; b.setAttribute("data-cc", "save"); b.textContent = T.save; var cb = $("input", box); cb && cb.focus(); return; }
-        var pick = { a: k === "all", r: k === "all" };
+        var pick = { a: k === "all", r: k === "all", p: k === "all" };
         if (k === "save") $$("[data-cc-k]", box).forEach(function (i) { pick[i.getAttribute("data-cc-k")] = i.checked; });
         box.remove(); box = null;
         var opener = $("[data-consent-open]"); if (focus && opener) opener.focus();
@@ -247,7 +267,12 @@
       if (cl) window.clarity("event", name);
     }
     track.once = function (key, name, p) { if (once[key]) return; once[key] = 1; track(name, p); };
-    return { track: track, ctx: CTX, on: !!OFFER };
+    return {
+      track: track, ctx: CTX, on: !!OFFER, ads: ADS, adsLive: ADL,
+      consent: function () { return C; },
+      /* fn(choice) once the banner has been answered: now, if it already has been. */
+      answered: function (fn) { if (C) fn(C); else subs.push(fn); }
+    };
   })();
   var track = A.track, PG = A.ctx.g || "other";
 
@@ -327,7 +352,7 @@
       if (installed || $(".cc") || d.body.classList.contains("locked")) return false;
       var a = d.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
       // Not while an in-page promotion is on screen: one ask at a time.
-      return !$$(".apromo,.showcase-in,.plan-promo").some(function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; });
+      return !$$(".apromo,.showcase-in,.plan-promo,.ad.on").some(function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2; });
     };
     var show = function () {
       sbOn = true; sb.hidden = false; void sb.offsetWidth; sb.classList.add("in"); d.body.classList.add("sb-on");
@@ -371,6 +396,95 @@
         signal = true; setTimeout(check, 4000);
       }
     };
+  })();
+
+  /* ---------- ads (ADS_SETUP.md) ----------
+     Slots are <aside class="ad" data-ad="<placement>"> from build_site.py, display:none until switched on.
+     A slot's space is reserved only while that spot is still below the screen, and an empty slot collapses
+     only while it's below the screen, so ads never move what the visitor is looking at.
+       placeholder: a grey box of the real size; nothing is fetched.
+       live (production host only): once the consent banner has been answered, Google's script loads the
+       first time a slot is within a screen of view; non-personalised (requestNonPersonalizedAds=1) unless
+       the visitor allowed personalised ads. Unfilled, blocked or failed slots collapse quietly.
+     A slot already on screen, or scrolled past, stays empty for that page view. One ad_slot_status per slot. */
+  (function () {
+    var slots = $$(".ad[data-ad]");
+    var cfg = A.ads, mode = A.adsLive ? "live" : cfg.m === "placeholder" || cfg.m === "live" ? "placeholder" : "";
+    if (!slots.length || !mode || !("IntersectionObserver" in window)) return;
+    var failed = false, inView = 0;
+    // Where a hidden slot would start: the bottom of what comes before it, or its wrapper's top.
+    var anchor = function (el) { return el.previousElementSibling || el.parentNode; };
+    var top = function (el) {
+      if (el.classList.contains("on")) return el.getBoundingClientRect().top;
+      var a = anchor(el), r = a.getBoundingClientRect();
+      return a === el.parentNode ? r.top : r.bottom;
+    };
+    var below = function (el) { return top(el) > innerHeight; };
+    var report = function (el, status) {
+      if (el.pmgS) return;
+      el.pmgS = status;
+      if (mode === "live") track("ad_slot_status", { ad_placement: el.getAttribute("data-ad"), ad_status: status });
+    };
+    // The sticky app banner steps aside while an ad is on screen (site.css .ad-view).
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting !== !!e.target.pmgV) { e.target.pmgV = e.isIntersecting; inView += e.isIntersecting ? 1 : -1; } });
+      de.classList.toggle("ad-view", inView > 0);
+    });
+    var collapse = function (el) {
+      if (!el.classList.contains("on")) return;
+      var off = function () { vio.unobserve(el); if (el.pmgV) { el.pmgV = false; inView--; de.classList.toggle("ad-view", inView > 0); } el.classList.remove("on"); };
+      if (below(el)) { off(); return; }
+      var o = new IntersectionObserver(function () { if (below(el)) { o.disconnect(); off(); } });
+      o.observe(el);
+    };
+    var load = function () { // Google's script, once per page
+      if (window.__pmgAds) return;
+      window.__pmgAds = 1;
+      var q = window.adsbygoogle = window.adsbygoogle || [];
+      if (!(A.consent() || {}).p) q.requestNonPersonalizedAds = 1;
+      var s = d.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(cfg.c);
+      s.onerror = function () { failed = true; slots.forEach(function (el) { if (el.classList.contains("on")) { report(el, "blocked"); collapse(el); } }); };
+      (d.head || de).appendChild(s);
+    };
+    var fill = function (el) {
+      var box = $(".ad-box", el), w = box.offsetWidth, h = box.offsetHeight;
+      if (!w || !h) { report(el, "too_narrow"); collapse(el); return; } // the column is narrower than the smallest unit
+      if (mode === "placeholder") { box.innerHTML = "<span>" + (MR ? "जाहिरात पूर्वदृश्य" : "Ad preview") + " · " + w + "×" + h + "</span>"; return; }
+      var ins = d.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.cssText = "display:inline-block;width:" + w + "px;height:" + h + "px";
+      ins.setAttribute("data-ad-client", cfg.c);
+      ins.setAttribute("data-ad-slot", (cfg.s || {})[el.getAttribute("data-ad")] || "");
+      box.appendChild(ins);
+      var done = function (st) { clearTimeout(timer); mo.disconnect(); report(el, st); if (st !== "filled") collapse(el); };
+      var mo = new MutationObserver(function () { var st = ins.getAttribute("data-ad-status"); if (st === "filled" || st === "unfilled") done(st); });
+      mo.observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+      // No answer at all (a blocker that stubs the script, a stalled network): treat it as blocked.
+      var timer = setTimeout(function () { done("timeout"); }, 10000);
+      try { window.adsbygoogle.push({}); } catch (e) { done("error"); }
+    };
+    var go = function (el) {
+      if (el.pmgGo) return;
+      el.pmgGo = 1;
+      if (!below(el)) return; // reserving space now would move what's on screen
+      if (mode === "live") { load(); if (failed) { report(el, "blocked"); return; } }
+      el.classList.add("on");
+      vio.observe(el);
+      fill(el);
+    };
+    var start = function () {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          slots.forEach(function (el) { if (anchor(el) === e.target) go(el); });
+        });
+      }, { rootMargin: "0px 0px 100% 0px" });
+      slots.forEach(function (el) { io.observe(anchor(el)); });
+    };
+    if (mode === "live") A.answered(start); else start();
   })();
 
   /* Search terms leave the page only when they matched public text (a station name or list
