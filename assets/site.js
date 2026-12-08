@@ -1,4 +1,4 @@
-/* Pune Metro Guide — progressive enhancement. No dependencies.
+/* Metro Guide websites (Pune, Bengaluru) — progressive enhancement. No dependencies.
    Every page works without this file; it adds the journey planner, the
    interactive map, search and filters, and motion (off under reduced-motion).
    Third parties (Google Tag Manager → GA4, Microsoft Clarity) load only after the
@@ -10,15 +10,16 @@
   window.PMG = 1;
   var d = document, de = d.documentElement;
   var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MR = (de.lang || "").indexOf("mr") === 0;
+  /* MR: the page is in the city's second language (Marathi in Pune, Kannada in Bengaluru); LG is its code. */
+  var LG = (de.lang || "en").slice(0, 2), MR = LG !== "en";
   var meta = function (n) { var m = d.querySelector('meta[name="' + n + '"]'); return m ? m.content : ""; };
   var ROOT = meta("pmg-root") || "./";
-  var LP = MR ? "mr/" : "";
+  var LP = MR ? LG + "/" : "";
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
-  var S = MR ? {
+  var S = ({ mr: {
     pick_from: "सुरुवातीचे स्थानक निवडा.", pick_to: "पोहोचायचे स्थानक निवडा.", same: "सुरुवात आणि शेवट एकच स्थानक आहे.",
     not_open: "{s} अद्याप सुरू नाही.", no_route: "या दोन स्थानकांमध्ये सध्या मार्ग नाही.", no_match: "जुळणारे स्थानक नाही",
     fare: "भाडे", time: "मेट्रोतील वेळ", stops: "थांबे", change: "बदल", changes: "बदल", none: "थेट",
@@ -29,11 +30,27 @@
     range_note: "अधिकृत महामेट्रो तक्त्यात काही स्थानक-जोड्यांसाठी दोन्ही दिशांना वेगवेगळे भाडे छापलेले आहे, त्यामुळे भाडे श्रेणीत दाखवले आहे.",
     two_note: "या प्रवासासाठी दोन तिकिटे लागतात: एक पुणेरी मेट्रोचे आणि एक महामेट्रोचे. अधिकृत ॲप दोन्ही एकाच पेमेंटमध्ये देते.",
     closed_note: "मार्गावरील काही स्थानके अद्याप सुरू नाहीत; मेट्रो तिथे थांबत नाही.",
-    fare_src: "अधिकृत भाडे तक्ते", open_station: "{s} स्थानक", copy: "लिंक कॉपी करा", copied: "लिंक कॉपी झाली", back: "परतीचा प्रवास",
+    fare_src: "अधिकृत भाडे तक्ते", fare_rule_src: "प्रवासातील स्थानकांच्या संख्येनुसार प्रसिद्ध भाडे नियमाप्रमाणे भाडे", open_station: "{s} स्थानक", copy: "लिंक कॉपी करा", copied: "लिंक कॉपी झाली", back: "परतीचा प्रवास",
     lines: "मार्गिका", status: "स्थिती", open: "सुरू", closed: "अद्याप सुरू नाही", uc: "बांधकाम सुरू", interchange: "इंटरचेंज",
     from_here: "येथून", to_here: "येथे जायचे", details: "स्थानकाची माहिती", first: "पहिली मेट्रो", near: "जवळ",
     loading: "माहिती येत आहे…", load_fail: "माहिती आणता आली नाही. पान पुन्हा उघडा."
-  } : {
+  }, kn: {
+    pick_from: "ಹೊರಡುವ ನಿಲ್ದಾಣವನ್ನು ಆರಿಸಿ.", pick_to: "ತಲುಪಬೇಕಾದ ನಿಲ್ದಾಣವನ್ನು ಆರಿಸಿ.", same: "ಹೊರಡುವ ಮತ್ತು ತಲುಪುವ ನಿಲ್ದಾಣ ಒಂದೇ ಆಗಿದೆ.",
+    not_open: "{s} ಇನ್ನೂ ತೆರೆದಿಲ್ಲ.", no_route: "ಇಂದು ತೆರೆದಿರುವ ಜಾಲದಲ್ಲಿ ಈ ನಿಲ್ದಾಣಗಳು ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ.", no_match: "ಹೊಂದುವ ನಿಲ್ದಾಣವಿಲ್ಲ",
+    fare: "ದರ", time: "ರೈಲಿನಲ್ಲಿ ಸಮಯ", stops: "ನಿಲುಗಡೆಗಳು", change: "ಬದಲಾವಣೆ", changes: "ಬದಲಾವಣೆಗಳು", none: "ನೇರ",
+    est: "ಅಂದಾಜು", min: "ನಿಮಿಷ", board: "{line} ಹತ್ತಿ", towards: "{end} ಕಡೆಗೆ", ride: "{n} ನಿಲುಗಡೆಗಳು", ride1: "1 ನಿಲುಗಡೆ",
+    show: "{n} ನಿಲ್ದಾಣಗಳನ್ನು ತೋರಿಸಿ", hide: "ಮರೆಮಾಡಿ", change_at: "{s} ನಲ್ಲಿ {line} ಗೆ ಬದಲಾಯಿಸಿ", arrive: "ಇಳಿಯಿರಿ",
+    ticket: "1 ಟಿಕೆಟ್", tickets: "{n} ಟಿಕೆಟ್‌ಗಳು", skip: "ನಿಲ್ಲುವುದಿಲ್ಲ",
+    est_note: "ಪ್ರತಿ ಮಾರ್ಗಕ್ಕೆ ಪ್ರಕಟಿಸಿರುವ ಪ್ರಯಾಣ ಸಮಯ ಮತ್ತು ನೀವು ಪ್ರಯಾಣಿಸುವ ನಿಲ್ದಾಣಗಳ ನಡುವಿನ ಅಂತರಗಳ ಸಂಖ್ಯೆಯನ್ನು ಆಧರಿಸಿ ಇದನ್ನು ಅಂದಾಜಿಸಲಾಗಿದೆ. ಕಾಯುವಿಕೆ ಮತ್ತು ಮಾರ್ಗ ಬದಲಾವಣೆಗೆ ಹೆಚ್ಚುವರಿ ಸಮಯವನ್ನು ಸೇರಿಸಿ.",
+    range_note: "ಕೆಲವು ನಿಲ್ದಾಣ ಜೋಡಿಗಳಿಗೆ ಅಧಿಕೃತ ದರ ಪಟ್ಟಿಯಲ್ಲಿ ಎರಡು ದಿಕ್ಕಿಗೆ ಬೇರೆ ಬೇರೆ ದರಗಳಿವೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ದರದ ವ್ಯಾಪ್ತಿ ತೋರಿಸಲಾಗಿದೆ.",
+    two_note: "ಈ ಪ್ರಯಾಣಕ್ಕೆ ಎರಡು ಟಿಕೆಟ್‌ಗಳು ಬೇಕು.",
+    closed_note: "ದಾರಿಯಲ್ಲಿನ ಕೆಲವು ನಿಲ್ದಾಣಗಳು ಇನ್ನೂ ತೆರೆದಿಲ್ಲ; ರೈಲುಗಳು ಅಲ್ಲಿ ನಿಲ್ಲದೆ ಹಾದುಹೋಗುತ್ತವೆ.",
+    fare_src: "ಅಧಿಕೃತ ದರ ಪಟ್ಟಿಗಳಿಂದ ದರಗಳು", fare_rule_src: "ಪ್ರಯಾಣಿಸುವ ನಿಲ್ದಾಣಗಳ ಸಂಖ್ಯೆಯ ಆಧಾರದ ಪ್ರಕಟಿತ ದರ ನಿಯಮದಂತೆ ದರ",
+    open_station: "{s} ನಿಲ್ದಾಣ", copy: "ಲಿಂಕ್ ನಕಲಿಸಿ", copied: "ಲಿಂಕ್ ನಕಲಾಗಿದೆ", back: "ಹಿಂದಿರುಗುವ ಪ್ರಯಾಣ",
+    lines: "ಮಾರ್ಗಗಳು", status: "ಸ್ಥಿತಿ", open: "ತೆರೆದಿದೆ", closed: "ಇನ್ನೂ ತೆರೆದಿಲ್ಲ", uc: "ನಿರ್ಮಾಣ ಹಂತದಲ್ಲಿದೆ", interchange: "ಬದಲಾವಣೆ ನಿಲ್ದಾಣ",
+    from_here: "ಇಲ್ಲಿಂದ", to_here: "ಇಲ್ಲಿಗೆ ಹೋಗಿ", details: "ನಿಲ್ದಾಣದ ವಿವರಗಳು", first: "ಮೊದಲ ರೈಲು", near: "ಹತ್ತಿರ",
+    loading: "ನಿಲ್ದಾಣಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…", load_fail: "ನಿಲ್ದಾಣಗಳ ಮಾಹಿತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಪುಟವನ್ನು ರೀಲೋಡ್ ಮಾಡಿ."
+  }, en: {
     pick_from: "Choose where you're starting.", pick_to: "Choose where you're going.", same: "Start and destination are the same station.",
     not_open: "{s} isn't open yet.", no_route: "There's no route between these stations right now.", no_match: "No station matches",
     fare: "Fare", time: "On the train", stops: "Stops", change: "Change", changes: "Changes", none: "Direct",
@@ -44,11 +61,11 @@
     range_note: "The official Maha Metro chart prints a different fare in each direction for a few station pairs, so this shows a range.",
     two_note: "This trip needs two tickets: one from Puneri Metro (Pink Line) and one from Maha Metro. The official app sells both in one payment.",
     closed_note: "Some stations on the way aren't open yet; trains run through without stopping.",
-    fare_src: "Fares from the operators' official charts", open_station: "{s} station", copy: "Copy link", copied: "Link copied", back: "Return trip",
+    fare_src: "Fares from the operators' official charts", fare_rule_src: "Fare by the published fare rule, which goes by the number of stations travelled", open_station: "{s} station", copy: "Copy link", copied: "Link copied", back: "Return trip",
     lines: "Lines", status: "Status", open: "Open", closed: "Not open yet", uc: "Under construction", interchange: "Interchange",
     from_here: "From here", to_here: "Go here", details: "Station details", first: "First train", near: "Near",
     loading: "Loading stations…", load_fail: "Couldn't load the station data. Reload the page to try again."
-  };
+  } })[LG];
   var f = function (s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); };
   var ICON = {
     info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
@@ -110,7 +127,7 @@
         ref = land.r || ref;
         land.s = 1; store("sessionStorage", "pmg-land", JSON.stringify(land));
       }
-      return { content_group: CTX.g || "other", content_id: CTX.id || undefined, page_language: MR ? "mr" : "en", page_location: loc, page_referrer: ref || undefined };
+      return { content_group: CTX.g || "other", content_id: CTX.id || undefined, page_language: LG, page_location: loc, page_referrer: ref || undefined };
     }
 
     function loadGTM() {
@@ -148,7 +165,7 @@
       })(window, d, "clarity", "script", CLR);
       window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
       window.clarity("set", "content_group", CTX.g || "other");
-      window.clarity("set", "page_language", MR ? "mr" : "en");
+      window.clarity("set", "page_language", LG);
     }
     function wipe(re) {
       d.cookie.split(";").forEach(function (c) {
@@ -515,7 +532,7 @@
     var u; try { u = new URL(href, location.href); } catch (er) { return; } // getAttribute: SVG links have no string .href
     if (!/^https?:$/.test(u.protocol)) return;
     if (u.host === location.host) {
-      if (a.hasAttribute("hreflang")) return track("language_change", { from_language: MR ? "mr" : "en", to_language: MR ? "en" : "mr" });
+      if (a.hasAttribute("hreflang")) return track("language_change", { from_language: LG, to_language: a.getAttribute("hreflang") });
       if (u.pathname === location.pathname) return; // in-page anchors
       var pp = PROMO.place(a);
       if (pp) return track("app_promotion_click", { promotion_placement: pp, promotion_variant: PROMO.v, link_url: u.pathname });
@@ -635,12 +652,13 @@
     netP = fetch(meta("pmg-data")).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { NET = prep(j); return NET; });
     return netP;
   }
-  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ऀ-ॿ]+/g, ""); }
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ऀ-ॿಀ-೿]+/g, ""); }
   function prep(j) {
     j.status = {}; j.idx = {}; j.bySlug = {};
     j.order.forEach(function (l) {
       j.lines[l].ids = j.lines[l].s.map(function (e) { j.status[l + "|" + e[0]] = e[1]; return e[0]; });
     });
+    j.fr = j.fr || {}; j.hops = {};
     Object.keys(j.ch).forEach(function (op) { var m = {}; j.ch[op].s.forEach(function (sid, i) { (m[sid] = m[sid] || []).push(i); }); j.idx[op] = m; });
     Object.keys(j.st).forEach(function (id) {
       var s = j.st[id]; s.id = id; j.bySlug[s.slug] = id;
@@ -655,10 +673,55 @@
   var lname = function (l) { return MR ? NET.lines[l].nm : NET.lines[l].n; };
   var money = function (lo, hi) { return lo === hi ? "₹" + lo : "₹" + lo + "–" + hi; };
   function quote(op, a, b) {
+    if (!NET.ch[op]) return ruleQuote(op, a, b);
     var c = NET.ch[op], ix = NET.idx[op]; if (!ix[a] || !ix[b] || a === b) return null;
     var lo = 1e9, hi = 0;
     ix[a].forEach(function (i) { ix[b].forEach(function (k) { [c.r[i][k], c.r[k][i]].forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); }); });
     return [lo, hi];
+  }
+  /* A fare rule by stations travelled (station_count, ADR 0004), as build_site.py's Network.rule_quote. */
+  function ruleQuote(op, a, b) {
+    var slabs = NET.fr[op]; if (!slabs || a === b) return null;
+    var key = op + "|" + a, dist = NET.hops[key];
+    if (!dist) {
+      var nxt = {};
+      NET.order.forEach(function (l) {
+        if (NET.lines[l].op !== op) return;
+        var ids = NET.lines[l].ids.filter(function (s) { return isOpen(l, s); });
+        for (var i = 1; i < ids.length; i++) { (nxt[ids[i - 1]] = nxt[ids[i - 1]] || []).push(ids[i]); (nxt[ids[i]] = nxt[ids[i]] || []).push(ids[i - 1]); }
+      });
+      dist = {}; dist[a] = 0;
+      for (var q = [a], k = 0; k < q.length; k++) (nxt[q[k]] || []).forEach(function (y) { if (!(y in dist)) { dist[y] = dist[q[k]] + 1; q.push(y); } });
+      NET.hops[key] = dist;
+    }
+    var n = dist[b]; if (!n) return null;
+    for (var j = 0; j < slabs.length; j++) if (slabs[j].up_to == null || n <= slabs[j].up_to) return [slabs[j].fare, slabs[j].fare];
+    return null;
+  }
+  /* Two or more changes: the app's RoutePlanner (Dijkstra on line|station, a change costs 1000, a station 1). */
+  function planLegs(a, b) {
+    var best = {}, prev = {}, queue = [], goal = null;
+    NET.st[a].l.forEach(function (l) { if (isOpen(l, a)) { var n = l + "|" + a; best[n] = 0; prev[n] = null; queue.push([0, n]); } });
+    while (queue.length) {
+      queue.sort(function (x, y) { return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0); });
+      var top = queue.shift(), cost = top[0], n = top[1];
+      if (cost > (best[n] == null ? 1e9 : best[n])) continue;
+      var p = n.split("|"), l = p[0], x = p[1];
+      if (x === b && isOpen(l, b)) { goal = n; break; }
+      var ids = NET.lines[l].ids, i = ids.indexOf(x), nb = [];
+      if (i > 0) nb.push(l + "|" + ids[i - 1]);
+      if (i < ids.length - 1) nb.push(l + "|" + ids[i + 1]);
+      if (isOpen(l, x)) NET.st[x].l.forEach(function (l2) { if (l2 !== l && isOpen(l2, x)) nb.push(l2 + "|" + x); });
+      nb.forEach(function (m) {
+        var c = cost + (m.split("|")[0] !== l ? 1000 : 1);
+        if (c < (best[m] == null ? 1e9 : best[m])) { best[m] = c; prev[m] = n; queue.push([c, m]); }
+      });
+    }
+    if (!goal) return null;
+    var path = [], legs = [];
+    for (var g = goal; g != null; g = prev[g]) path.unshift(g.split("|"));
+    path.forEach(function (st) { var last = legs[legs.length - 1]; if (last && last[0] === st[0]) last[2] = st[1]; else legs.push([st[0], st[1], st[1]]); });
+    return legs.filter(function (lg) { return lg[1] !== lg[2]; });
   }
   /* Fewest changes, then fewest stations: the app's planner (and build_site.py's). */
   function trip(a, b) {
@@ -680,7 +743,9 @@
         });
       });
     });
-    return best ? info(best[2]) : null;
+    if (best) return info(best[2]);
+    var lg = planLegs(a, b);
+    return lg ? info(lg) : null;
   }
   function info(legs) {
     var out = [], minutes = 0;
@@ -865,7 +930,7 @@
       '<div class="res-sum"><div class="kpi fare"><span>' + esc(S.fare) + "</span><b>" + money(t.fare[0], t.fare[1]) + "</b></div>" +
       '<div class="kpi"><span>' + esc(S.time) + ' <span class="tag est">' + esc(S.est) + "</span></span><b>" + (t.min == null ? "—" : "≈" + t.min + " " + esc(S.min)) + "</b></div>" +
       '<div class="kpi"><span>' + esc(S.stops) + "</span><b>" + stops + '</b><span>' + esc(changes ? changes + " " + S.change : S.none) + "</span></div></div>" +
-      tks + '<p class="tiny muted">' + esc(S.fare_src) + ".</p>" +
+      tks + '<p class="tiny muted">' + esc(t.tickets.some(function (k) { return NET.fr[k.op]; }) ? S.fare_rule_src : S.fare_src) + ".</p>" +
       '<div class="res-notes">' + notes.map(function (n) { return '<p class="note ' + n[0] + '">' + (n[0] ? ICON.warn : ICON.info) + "<span>" + esc(n[1]) + "</span></p>"; }).join("") + "</div>" +
       '<div class="res-actions"><a class="btn btn-sm btn-ghost" data-rc="open_station" href="' + stUrl(b) + '">' + esc(f(S.open_station, { s: sname(b) })) + '</a><button type="button" class="btn btn-sm btn-ghost" data-back>' + esc(S.back) + '</button><button type="button" class="btn btn-sm btn-ghost" data-copy>' + esc(S.copy) + "</button></div>" +
       "</div><div>" + ribbon + "</div></div>";
@@ -968,7 +1033,7 @@
         }).join("");
         if (s.near) rows += "<div><dt>" + esc(S.near) + "</dt><dd>" + esc(MR ? (s.nearm || s.near) : s.near) + "</dd></div>";
         var open = stOpen(id), planner = $("[data-planner]");
-        panel.innerHTML = "<div><h3>" + esc(sname(id)) + '</h3><p class="alt-name" lang="' + (MR ? "en" : "mr") + '">' + esc(MR ? s.en : s.mr) + "</p></div>" +
+        panel.innerHTML = "<div><h3>" + esc(sname(id)) + '</h3><p class="alt-name" lang="' + (MR ? "en" : NET.l2 || "mr") + '">' + esc(MR ? s.en : s.mr) + "</p></div>" +
           (canTransfer(id) ? '<p><span class="tag violet">' + esc(S.interchange) + "</span></p>" : "") +
           '<dl class="mp-rows">' + rows + "</dl>" +
           '<div class="mp-actions">' + (open ? '<a class="btn btn-sm btn-violet" data-pick="from"' + mpa("plan_from") + ' href="' + planUrl(id) + '">' + esc(S.from_here) + '</a><a class="btn btn-sm btn-ghost" data-pick="to"' + mpa("plan_to") + ' href="' + planUrl(null, id) + '">' + esc(S.to_here) + "</a>" : "") +
