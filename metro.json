@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2026.11.26.5",
+    "version": "2026.12.09.1",
     "last_verified": "2026-11-08",
-    "built": "2026-11-26",
+    "built": "2026-12-09",
     "coords_snapshot": "2026-11-08T13:00:21Z",
     "places_snapshot": "2026-11-09T09:02:50Z",
     "disclaimer": "Unofficial. Not affiliated with Maha Metro or PMRDA. Verify fares and timings at the station.",
@@ -76,6 +76,92 @@
           "text_hi": "महामेट्रो अपने स्टेशनों की सुविधाओं में प्रवेश से प्लेटफ़ॉर्म तक लिफ़्ट और दिव्यांगों के लिए शौचालय बताता है, पर हर स्टेशन के लिए अलग से नहीं।",
           "sources": [
             "mahametro_pwd"
+          ]
+        }
+      ],
+      "carriage_rules": [
+        {
+          "kind": "sharp",
+          "title": "Sharp objects",
+          "title_mr": "धारदार वस्तू",
+          "title_hi": "धारदार चीज़ें",
+          "text": "Swords, kukris and meat cleavers; knives and scissors longer than 10 cm (4 in)",
+          "text_mr": "तलवार, कुकरी आणि मांस कापण्याचे क्लिव्हर; 10 सेमी (4 इंच) पेक्षा लांब चाकू आणि कात्री",
+          "text_hi": "तलवार, खुखरी और मांस काटने के क्लीवर; 10 सेमी (4 इंच) से लंबे चाकू और कैंची",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "firearms",
+          "title": "Guns and firearms",
+          "title_mr": "बंदुका आणि अग्निशस्त्रे",
+          "title_hi": "बंदूकें और आग्नेयास्त्र",
+          "text": "Arms, ammunition and explosives; sports, flare and stun guns and other shocking devices; air rifles, air guns and pellet guns. Licensed personal weapons are not allowed either.",
+          "text_mr": "शस्त्रे, दारूगोळा आणि स्फोटके; खेळातील बंदूक, फ्लेअर गन, स्टन गन आणि शॉक देणारी उपकरणे; एअर रायफल, एअर गन आणि पॅलेट गन. परवाना असलेली वैयक्तिक शस्त्रेही नेता येत नाहीत.",
+          "text_hi": "हथियार, गोला-बारूद और विस्फोटक; खेल की बंदूक, फ़्लेयर गन, स्टन गन और झटका देने वाले उपकरण; एयर राइफ़ल, एयर गन और पैलेट गन। लाइसेंसी निजी हथियार भी नहीं ले जा सकते।",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "tools",
+          "title": "Tools",
+          "title_mr": "साधने",
+          "title_hi": "औज़ार",
+          "text": "Axes, hatchets, crowbars, hammers, cleavers and saws; screwdrivers, wrenches, pliers and other tools longer than 17.5 cm (7 in)",
+          "text_mr": "कुऱ्हाड, पहार, हातोडा, क्लिव्हर आणि करवत; 17.5 सेमी (7 इंच) पेक्षा लांब स्क्रूड्रायव्हर, पाना, पक्कड आणि इतर साधने",
+          "text_hi": "कुल्हाड़ी, सब्बल, हथौड़ा, क्लीवर और आरी; 17.5 सेमी (7 इंच) से लंबे पेचकस, पाना, प्लास और दूसरे औज़ार",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "flammable",
+          "title": "Flammable items",
+          "title_mr": "ज्वलनशील वस्तू",
+          "title_hi": "ज्वलनशील चीज़ें",
+          "text": "Petrol and other petroleum products, spirits of any kind, wet batteries, lighters and matchboxes, tobacco and gutkha, e-cigarettes",
+          "text_mr": "पेट्रोल आणि इतर पेट्रोलियम पदार्थ, सर्व प्रकारचे स्पिरिट, ओल्या बॅटऱ्या, लायटर आणि काडेपेटी, तंबाखू आणि गुटखा, ई-सिगारेट",
+          "text_hi": "पेट्रोल और दूसरे पेट्रोलियम उत्पाद, हर तरह की स्पिरिट, गीली बैटरियाँ, लाइटर और माचिस, तंबाकू और गुटखा, ई-सिगरेट",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "chemicals",
+          "title": "Chemicals and other dangerous items",
+          "title_mr": "रसायने आणि इतर धोकादायक वस्तू",
+          "title_hi": "रसायन और दूसरी ख़तरनाक चीज़ें",
+          "text": "Radioactive, poisonous and oxidising substances; acids and other corrosives; compressed or liquefied gases; tear gas",
+          "text_mr": "किरणोत्सारी, विषारी आणि ऑक्सिडायझिंग पदार्थ; ॲसिड आणि इतर क्षरणकारी पदार्थ; दाबाखालील किंवा द्रवरूप वायू; अश्रुधूर",
+          "text_hi": "रेडियोधर्मी, ज़हरीले और ऑक्सीकारक पदार्थ; एसिड और दूसरे संक्षारक पदार्थ; दबाव में भरी या तरल गैसें; आँसू गैस",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "offensive",
+          "title": "Offensive items",
+          "title_mr": "आक्षेपार्ह वस्तू",
+          "title_hi": "आपत्तिजनक चीज़ें",
+          "text": "Raw fish and meat; dry fish such as prawns, bombil and bangda; pet birds and animals; blood, corpses, animal carcasses, human ashes and remains; manure, rags (including oily rags) and decayed animal or vegetable matter; gas-filled balloons; chewing gum",
+          "text_mr": "कच्चे मासे आणि मांस; सुकी मासळी (सुकट, बोंबील, बांगडा इ.); पाळीव पक्षी आणि प्राणी; रक्त, प्रेत, मृत प्राणी, मानवी राख आणि अवशेष; खत, चिंध्या (तेलकट चिंध्यांसह) आणि कुजलेले प्राणिज किंवा भाजीपाला पदार्थ; गॅसने भरलेले फुगे; च्युइंग गम",
+          "text_hi": "कच्ची मछली और मांस; सूखी मछली (झींगे, बोम्बिल, बांगडा आदि); पालतू पक्षी और जानवर; खून, शव, मरे हुए जानवर, मानव राख और अवशेष; खाद, चिथड़े (तेल लगे चिथड़ों समेत) और सड़ी-गली जैविक या सब्ज़ी की चीज़ें; गैस भरे गुब्बारे; च्युइंग गम",
+          "sources": [
+            "mahametro_prohibited_articles"
+          ]
+        },
+        {
+          "kind": "allowed",
+          "title": "Allowed",
+          "title_mr": "नेण्यास परवानगी",
+          "title_hi": "ले जा सकते हैं",
+          "text": "Knives and nail cutters with blades under 10 cm (4 in); sealed alcohol bottles; cigarette packets (no smoking); hand sanitiser and deodorant; a professional camera in your bag (not for use on Metro premises); eggs in a sealed or well-packed container; a kirpan, for Sikh passengers; students' tool kits, with a valid college ID",
+          "text_mr": "10 सेमी (4 इंच) पेक्षा लहान पात्याचे चाकू आणि नेल कटर; सील केलेल्या दारूच्या बाटल्या; सिगारेटची पाकिटे (धूम्रपान मात्र नाही); हँड सॅनिटायझर आणि डिओडोरंट; बॅगेतील व्यावसायिक कॅमेरा (मेट्रो परिसरात वापरता येत नाही); सील केलेल्या किंवा नीट पॅक केलेल्या डब्यातील अंडी; शीख प्रवाशांसाठी कृपाण; वैध ओळखपत्रासह विद्यार्थ्यांचे टूल किट",
+          "text_hi": "10 सेमी (4 इंच) से छोटे ब्लेड वाले चाकू और नेल कटर; सील बंद शराब की बोतलें; सिगरेट के पैकेट (धूम्रपान नहीं); हैंड सैनिटाइज़र और डिओडोरेंट; बैग में प्रोफ़ेशनल कैमरा (मेट्रो परिसर में इस्तेमाल नहीं); सील बंद या ठीक से पैक डिब्बे में अंडे; सिख यात्रियों के लिए कृपाण; मान्य पहचान पत्र के साथ छात्रों के टूल किट",
+          "sources": [
+            "mahametro_prohibited_articles"
           ]
         }
       ]
@@ -7471,6 +7557,13 @@
       "kind": "secondary",
       "read_on": "2026-11-09",
       "label": "OpenStreetMap"
+    },
+    "mahametro_prohibited_articles": {
+      "title": "Maha Metro: list of prohibited and permitted articles for carriage on person or hand baggage in Maha-Metro Pune",
+      "url": "https://www.punemetrorail.org/download/commuters_guide/LIST-OF-PROHIBITED-ARTICLES-FOR-CARRIAGE-ON-PERSON.pdf",
+      "kind": "official",
+      "read_on": "2026-12-09",
+      "label": "Maha Metro prohibited articles list"
     }
   },
   "open_issues": [
