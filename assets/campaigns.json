@@ -1,0 +1,270 @@
+{
+  "_comment": "Centralized offline campaign and location QR registry for Pune Metro Guide. Shared by tool/site/build_site.py (/download/) and tool/flyers/render_flyers.py.",
+  "city": "pune",
+  "base_download_url": "https://punemetroguide.com/download/",
+  "defaults": {
+    "utm_source": "offline",
+    "utm_medium": "flyer",
+    "utm_campaign": "pune_metro_launch",
+    "variant": "concept_b",
+    "apple_pt": "",
+    "apple_ct_prefix": "pmg_pune_"
+  },
+  "campaigns": {
+    "general": {
+      "category": "general",
+      "location": "General Print / Notice Board Fallback",
+      "area": "Pune Citywide",
+      "format": "A4",
+      "utm_content": "general_01"
+    },
+    "itpark_01": {
+      "category": "itpark",
+      "location": "Rajiv Gandhi Infotech Park Phase I (Co-working, Cafeterias & Feeders)",
+      "area": "Hinjawadi Phase I",
+      "nearest_station": "Hinjawadi Phase-I (Pink Line)",
+      "format": "A4/A5",
+      "priority": "P0",
+      "utm_content": "itpark_01_hinjawadi_p1"
+    },
+    "itpark_02": {
+      "category": "itpark",
+      "location": "Cerebrum IT Park & Commercial Towers",
+      "area": "Kalyani Nagar",
+      "nearest_station": "Kalyani Nagar (Aqua Line)",
+      "format": "A4",
+      "priority": "P0",
+      "utm_content": "itpark_02_kalyani_nagar"
+    },
+    "itpark_03": {
+      "category": "itpark",
+      "location": "ICC Trade Tower & SB Road Offices",
+      "area": "Senapati Bapat Road / Shivajinagar",
+      "nearest_station": "Agriculture College / Shivaji Nagar",
+      "format": "A4",
+      "priority": "P1",
+      "utm_content": "itpark_03_sb_road"
+    },
+    "college_01": {
+      "category": "college",
+      "location": "COEP Technological University & Hostels",
+      "area": "Shivajinagar",
+      "nearest_station": "Shivaji Nagar / District Court",
+      "format": "A4/A3",
+      "priority": "P0",
+      "utm_content": "college_01_coep"
+    },
+    "college_02": {
+      "category": "college",
+      "location": "Fergusson College, BMCC & Deccan Coaching Corridor",
+      "area": "Deccan Gymkhana / FC Road",
+      "nearest_station": "Deccan Gymkhana / Chhatrapati Sambhaji Udyan",
+      "format": "A4/A5",
+      "priority": "P0",
+      "utm_content": "college_02_fc_deccan"
+    },
+    "college_03": {
+      "category": "college",
+      "location": "Savitribai Phule Pune University (SPPU) Campus & Hostels",
+      "area": "Ganeshkhind",
+      "nearest_station": "Savitribai Phule Pune University (Pink Line)",
+      "format": "A4/A3",
+      "priority": "P1",
+      "utm_content": "college_03_sppu"
+    },
+    "college_04": {
+      "category": "college",
+      "location": "Garware College, SNDT & MIT-WPU Catchment",
+      "area": "Karve Road / Kothrud",
+      "nearest_station": "Garware College / S.N.D.T. College / Vanaz",
+      "format": "A4/A5",
+      "priority": "P1",
+      "utm_content": "college_04_kothrud"
+    },
+    "college_05": {
+      "category": "college",
+      "location": "Dr. D. Y. Patil Vidyapeeth & PCCOE Catchment",
+      "area": "Pimpri-Chinchwad",
+      "nearest_station": "Sant Tukaram Nagar / PCMC (Purple Line)",
+      "format": "A4",
+      "priority": "P1",
+      "utm_content": "college_05_pcmc"
+    },
+    "cafe_01": {
+      "category": "cafe",
+      "location": "FC Road, JM Road & Prabhat Road Student Cafés",
+      "area": "Deccan / Shivajinagar",
+      "nearest_station": "Deccan Gymkhana / Chhatrapati Sambhaji Udyan",
+      "format": "A5",
+      "priority": "P0",
+      "utm_content": "cafe_01_fc_deccan"
+    },
+    "cafe_02": {
+      "category": "cafe",
+      "location": "Koregaon Park & Kalyani Nagar Cafés / Bakeries",
+      "area": "Koregaon Park / Kalyani Nagar",
+      "nearest_station": "Bund Garden / Kalyani Nagar (Aqua Line)",
+      "format": "A5",
+      "priority": "P1",
+      "utm_content": "cafe_02_kp_kalyani"
+    },
+    "cafe_03": {
+      "category": "cafe",
+      "location": "Balewadi High Street Cafés & Dining",
+      "area": "Balewadi",
+      "nearest_station": "Balewadi High Street (Pink Line)",
+      "format": "A5",
+      "priority": "P1",
+      "utm_content": "cafe_03_balewadi"
+    },
+    "hostel_01": {
+      "category": "hostel",
+      "location": "Karve Nagar, Kothrud & Erandwane PGs / Hostels",
+      "area": "Kothrud / Karve Nagar",
+      "nearest_station": "Vanaz / Anand Nagar / Paud Phata",
+      "format": "A4",
+      "priority": "P0",
+      "utm_content": "hostel_01_kothrud"
+    },
+    "hostel_02": {
+      "category": "hostel",
+      "location": "Wakad, Maan & Hinjawadi Phase I Co-living & PGs",
+      "area": "Wakad / Hinjawadi",
+      "nearest_station": "Wakad Chowk / Hinjawadi Phase-I (Pink Line)",
+      "format": "A4",
+      "priority": "P0",
+      "utm_content": "hostel_02_hinjawadi_wakad"
+    },
+    "hotel_01": {
+      "category": "hotel",
+      "location": "Pune Junction & Bund Garden Transit Hotels",
+      "area": "Pune Railway Station / Camp",
+      "nearest_station": "Pune Railway Station / Ruby Hall Clinic",
+      "format": "A5",
+      "priority": "P0",
+      "utm_content": "hotel_01_pune_station"
+    },
+    "hotel_02": {
+      "category": "hotel",
+      "location": "Hinjawadi & Wakad Business Hotels",
+      "area": "Hinjawadi / Wakad",
+      "nearest_station": "Hinjawadi Phase-I / Wakad Chowk",
+      "format": "A5",
+      "priority": "P1",
+      "utm_content": "hotel_02_hinjawadi"
+    },
+    "mall_01": {
+      "category": "mall",
+      "location": "The Pavillion Mall (SB Rd) & Grand Highstreet (Hinjawadi)",
+      "area": "SB Road / Hinjawadi",
+      "nearest_station": "Agriculture College / Hinjawadi Phase-I",
+      "format": "A3/A4",
+      "priority": "P1",
+      "utm_content": "mall_01_pavilion_highstreet"
+    },
+    "mall_02": {
+      "category": "mall",
+      "location": "The KOPA (Koregaon Park) & Ramwadi Feeder Catchment",
+      "area": "Koregaon Park / Ramwadi",
+      "nearest_station": "Bund Garden / Ramwadi",
+      "format": "A4",
+      "priority": "P2",
+      "utm_content": "mall_02_kopa_ramwadi"
+    },
+    "metro_adj_01": {
+      "category": "metro_adjacent",
+      "location": "Metro-Adjacent Shops & Feeder Stands (Outside Stations)",
+      "area": "District Court, Swargate, PCMC, Vanaz",
+      "nearest_station": "Major Interchange & Terminal Exits",
+      "format": "A4/A5",
+      "priority": "P0",
+      "utm_content": "metro_adj_01_interchanges"
+    },
+    "board_01": {
+      "category": "notice_board",
+      "location": "Community & Residential Society Notice Boards",
+      "area": "Pune Citywide",
+      "nearest_station": "All Open Corridors",
+      "format": "A4",
+      "priority": "P1",
+      "utm_content": "board_01_community"
+    },
+    "pilot_itpark_b": {
+      "category": "pilot_itpark",
+      "location": "Pilot Cohort — Hinjawadi Phase I (Concept B: Bold Commuter)",
+      "area": "Hinjawadi Phase I",
+      "format": "A4",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a4",
+      "utm_campaign": "pune_pilot_v1_b",
+      "utm_content": "pilot_itpark_01_b",
+      "variant": "concept_b"
+    },
+    "pilot_itpark_a": {
+      "category": "pilot_itpark",
+      "location": "Pilot Cohort — Hinjawadi Phase I (Concept A: Minimal Premium)",
+      "area": "Hinjawadi Phase I",
+      "format": "A4",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a4",
+      "utm_campaign": "pune_pilot_v1_a",
+      "utm_content": "pilot_itpark_01_a",
+      "variant": "concept_a"
+    },
+    "pilot_college_b": {
+      "category": "pilot_college",
+      "location": "Pilot Cohort — COEP / FC Corridor (Concept B: Bold Commuter)",
+      "area": "Shivajinagar / Deccan",
+      "format": "A4",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a4",
+      "utm_campaign": "pune_pilot_v1_b",
+      "utm_content": "pilot_college_01_b",
+      "variant": "concept_b"
+    },
+    "pilot_college_a": {
+      "category": "pilot_college",
+      "location": "Pilot Cohort — COEP / FC Corridor (Concept A: Minimal Premium)",
+      "area": "Shivajinagar / Deccan",
+      "format": "A4",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a4",
+      "utm_campaign": "pune_pilot_v1_a",
+      "utm_content": "pilot_college_01_a",
+      "variant": "concept_a"
+    },
+    "pilot_hostel_b": {
+      "category": "pilot_hostel",
+      "location": "Pilot Cohort — Wakad / Kothrud PGs (Concept B)",
+      "area": "Wakad / Kothrud",
+      "format": "A4",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a4",
+      "utm_campaign": "pune_pilot_v1_b",
+      "utm_content": "pilot_hostel_01_b",
+      "variant": "concept_b"
+    },
+    "pilot_cafe_b": {
+      "category": "pilot_cafe",
+      "location": "Pilot Cohort — FC Road Cafés (Concept B A5 Counter)",
+      "area": "FC Road / Deccan",
+      "format": "A5",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a5",
+      "utm_campaign": "pune_pilot_v1_b",
+      "utm_content": "pilot_cafe_01_b",
+      "variant": "concept_b"
+    },
+    "pilot_hotel_b": {
+      "category": "pilot_hotel",
+      "location": "Pilot Cohort — Pune Station Transit Hotels (Concept B A5 Desk)",
+      "area": "Pune Railway Station",
+      "format": "A5",
+      "utm_source": "offline_pilot",
+      "utm_medium": "flyer_a5",
+      "utm_campaign": "pune_pilot_v1_b",
+      "utm_content": "pilot_hotel_01_b",
+      "variant": "concept_b"
+    }
+  }
+}
