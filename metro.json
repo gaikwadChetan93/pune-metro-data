@@ -1,8 +1,8 @@
 {
   "meta": {
-    "version": "2026.12.09.1",
+    "version": "2026.12.21.1",
     "last_verified": "2026-11-08",
-    "built": "2026-12-09",
+    "built": "2026-12-21",
     "coords_snapshot": "2026-11-08T13:00:21Z",
     "places_snapshot": "2026-11-09T09:02:50Z",
     "disclaimer": "Unofficial. Not affiliated with Maha Metro or PMRDA. Verify fares and timings at the station.",
@@ -519,26 +519,26 @@
           "district_court": "23:40"
         },
         "headway_peak_min": [
-          5.5,
-          5.5
+          5,
+          5
         ],
         "headway_offpeak_min": [
-          10,
-          10
+          8,
+          8
         ],
         "peak_windows": [
-          "07:30-09:30",
+          "07:30-10:30",
           "17:00-20:00"
         ],
         "hours_source": "puneri_time_table",
         "hours_verified": true,
         "headway_source": "puneri_time_table",
         "headway_verified": true,
-        "end_to_end_min": 45,
+        "end_to_end_min": 41,
         "end_to_end_km": 23.3,
-        "note": "Official timetable (1 Nov 2026). Puneri Metro says frequency may change with passenger numbers.",
-        "note_mr": "अधिकृत वेळापत्रक (1 नोव्हेंबर 2026). प्रवासी संख्येनुसार वारंवारता बदलू शकते, असे पुणेरी मेट्रोने म्हटले आहे.",
-        "note_hi": "आधिकारिक समय सारणी (1 नवंबर 2026)। पुणेरी मेट्रो के अनुसार यात्रियों की संख्या के हिसाब से फ़्रीक्वेंसी बदल सकती है।"
+        "note": "Official timetable (28 Nov 2026). Mon–Sat peak 07:30–10:30 and 17:00–20:00 (5 min); Sunday peak 17:00–20:00 only. Puneri Metro says frequency may change with passenger flow.",
+        "note_mr": "अधिकृत वेळापत्रक (28 नोव्हेंबर 2026). सोम–शनि गर्दीच्या वेळा 07:30–10:30 आणि 17:00–20:00 (5 मिनिटे); रविवारी फक्त 17:00–20:00. प्रवासी संख्येनुसार वारंवारता बदलू शकते, असे पुणेरी मेट्रोने म्हटले आहे.",
+        "note_hi": "आधिकारिक समय सारणी (28 नवंबर 2026)। सोम–शनि पीक समय 07:30–10:30 और 17:00–20:00 (5 मिनट); रविवार को केवल 17:00–20:00। पुणेरी मेट्रो के अनुसार यात्रियों की संख्या के हिसाब से फ़्रीक्वेंसी बदल सकती है।"
       }
     }
   ],
@@ -7283,7 +7283,7 @@
       "title": "Maha Metro official fare chart (Purple and Aqua lines)",
       "url": "https://www.punemetrorail.org/fare_chart.aspx",
       "kind": "official",
-      "read_on": "2026-11-08"
+      "read_on": "2026-12-21"
     },
     "wiki_aqua": {
       "title": "Aqua Line (Pune Metro) - Wikipedia",
@@ -7326,25 +7326,25 @@
       "title": "Puneri Metro official fare table (Pink Line, all 23 stations)",
       "url": "https://punerimetro.in/passenger-info/fare-table",
       "kind": "official",
-      "read_on": "2026-11-08"
+      "read_on": "2026-12-21"
     },
     "puneri_time_table": {
       "title": "Puneri Metro official time table (Pink Line service hours, frequency, travel time)",
       "url": "https://punerimetro.in/passenger-info/time-table",
       "kind": "official",
-      "read_on": "2026-11-08"
+      "read_on": "2026-12-21"
     },
     "mahametro_timetable": {
       "title": "Maha Metro Purple and Aqua operating timetable (effective 15 August 2025)",
       "url": "https://www.punemetrorail.org/assets/images/Time-Table-new-2-15Aug.jpg",
       "kind": "official",
-      "read_on": "2026-11-26"
+      "read_on": "2026-12-21"
     },
     "mahametro_hours_notice": {
       "title": "Maha Metro timetable notice: regular service 06:00 to 23:00 (Aug 2025)",
       "url": "https://www.punemetrorail.org/assets/images/home_popup/Time-Tablenew2.jpg",
       "kind": "official",
-      "read_on": "2026-11-08"
+      "read_on": "2026-12-21"
     },
     "urbanacres_frequency": {
       "title": "Pune Metro frequency: every 6 minutes at peak, about 10 off-peak (Sept 2026 report)",

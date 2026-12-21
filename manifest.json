@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "2026.12.09.1",
-  "published": "2026-12-09",
+  "version": "2026.12.21.1",
+  "published": "2026-12-21",
   "files": {
     "metro.json": {
-      "sha256": "9afdb1abcd612728641c8f84214a0f60c35545bfc1d2e9072691f8a8133a80d3",
-      "bytes": 205361
+      "sha256": "e4b03085a6adeff5b81f691286b424e0457a9e16ba7e5b399e373478bd262850",
+      "bytes": 205769
     },
     "updates.json": {
       "sha256": "642da8931d77d21e5360e3b074408224c1a9d26a7bfc0a204078212967445464",
