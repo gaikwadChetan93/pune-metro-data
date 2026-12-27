@@ -4,33 +4,24 @@
   "prompt_cooldown_hours": 72,
   "android": {
     "enabled": true,
-    "latest_version": "2.0.0",
+    "latest_version": "2.2.1",
     "minimum_supported_version": "1.0.0",
     "force_update_enabled": false,
     "store_url": "https://play.google.com/store/apps/details?id=app.punemetroguide.pune_metro",
     "release_notes": [
-      "A fresh new look for Pune Metro Guide.",
-      "A brighter, cleaner design on every screen",
-      "Step-by-step journey cards: where to board, change trains and get off",
-      "A new side menu for WhatsApp tickets, places to visit and more",
-      "See what you can't carry on Maha Metro trains (Banned items)",
-      "Find your nearest station from its own screen"
+      "Opens faster, and scrolling is smoother",
+      "Screens open and switch more quickly",
+      "Small fixes and polish"
     ],
     "release_notes_mr": [
-      "पुणे मेट्रो मार्गदर्शकचे नवे रूप.",
-      "प्रत्येक स्क्रीनवर अधिक उजळ, सोपे डिझाइन",
-      "प्रवासाचे टप्पे: कुठे चढायचे, कुठे गाडी बदलायची आणि कुठे उतरायचे",
-      "नवीन मेनू: व्हॉट्सॲप तिकिटे, फिरण्याची ठिकाणे आणि बरेच काही",
-      "महा मेट्रोमध्ये कोणत्या वस्तू नेता येत नाहीत ते पहा (प्रतिबंधित वस्तू)",
-      "जवळचे स्थानक आता स्वतंत्र स्क्रीनवर शोधा"
+      "ॲप आता लवकर सुरू होते आणि स्क्रोलिंग अधिक सहज झाले आहे",
+      "स्क्रीन आता पटकन उघडतात आणि बदलतात",
+      "छोट्या दुरुस्त्या आणि सुधारणा"
     ],
     "release_notes_hi": [
-      "पुणे मेट्रो गाइड का नया रूप।",
-      "हर स्क्रीन पर ज़्यादा साफ़ और चमकदार डिज़ाइन",
-      "सफ़र के कदम: कहाँ चढ़ें, कहाँ ट्रेन बदलें और कहाँ उतरें",
-      "नया मेनू: व्हाट्सऐप टिकट, घूमने की जगहें और बहुत कुछ",
-      "देखें कि महा मेट्रो में क्या सामान नहीं ले जा सकते (प्रतिबंधित सामान)",
-      "नज़दीकी स्टेशन अब अलग स्क्रीन पर खोजें"
+      "ऐप अब जल्दी खुलता है और स्क्रॉलिंग ज़्यादा स्मूद है",
+      "स्क्रीन अब जल्दी खुलती और बदलती हैं",
+      "छोटे सुधार"
     ]
   },
   "ios": {
