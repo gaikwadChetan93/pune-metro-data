@@ -586,11 +586,27 @@
       de.classList.toggle("ad-view", inView > 0);
     });
     var collapse = function (el) {
-      if (!el.classList.contains("on")) return;
-      var off = function () { vio.unobserve(el); if (el.pmgV) { el.pmgV = false; inView--; de.classList.toggle("ad-view", inView > 0); } el.classList.remove("on"); };
-      if (below(el)) { off(); return; }
-      var o = new IntersectionObserver(function () { if (below(el)) { o.disconnect(); off(); } });
+      if (!el.classList.contains("on") || el.pmgCollapse) return;
+      el.pmgCollapse = 1;
+      el.classList.add("empty");
+      var box = $(".ad-box", el), o, ro;
+      var off = function () {
+        if (el.pmgOff) return;
+        el.pmgOff = 1;
+        if (o) { o.disconnect(); o = null; }
+        if (ro) { ro.disconnect(); ro = null; }
+        vio.unobserve(el);
+        if (el.pmgV) { el.pmgV = false; inView--; de.classList.toggle("ad-view", inView > 0); }
+        el.classList.remove("on", "empty");
+      };
+      if (below(el) || !box || !box.offsetHeight) { off(); return; }
+      o = new IntersectionObserver(function () { if (below(el)) off(); });
       o.observe(el);
+      // AdSense may collapse .ad-box itself (e.g. height:auto!important) while on screen; drop .on so the label isn't left orphaned.
+      if ("ResizeObserver" in window) {
+        ro = new ResizeObserver(function () { if (!box.offsetHeight) off(); });
+        ro.observe(box);
+      }
     };
     var load = function () { // Google's script, once per page
       if (window.__pmgAds) return;

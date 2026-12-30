@@ -797,6 +797,7 @@ html:is([lang^=mr],[lang^=kn]) .ad-l{letter-spacing:0;text-transform:none;font-s
 .ad-box span{font:500 13px/1.4 var(--f-body);color:var(--ink3)}
 @container (min-width:744px){.ad-box{max-width:970px;height:90px}}
 .ad-box.f{background:none}
+.ad.empty .ad-l{visibility:hidden}
 @container (max-width:299px){.ad-box{display:none}}
 /* Phones: more room under the slot before the next block of links (accidental taps). */
 @media (max-width:760px){.ad.on{margin-bottom:64px}.stack>.ad.on{margin-bottom:36px}}
